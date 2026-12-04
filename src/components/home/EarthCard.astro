@@ -1,0 +1,20 @@
+---
+import Card from '../Card.astro';
+---
+
+<Card class="h-full min-h-[220px] overflow-hidden p-0">
+  <section class="relative h-full w-full overflow-hidden rounded-[var(--card-radius)] bg-gradient-to-b from-sky-50 via-slate-50 to-slate-200 dark:bg-none dark:bg-[#04060f]">
+    <div class="star-field pointer-events-none absolute inset-0"></div>
+
+    <div class="absolute inset-0 grid place-items-center">
+      <div
+        class="earth-spin aspect-square h-[68%] rounded-full bg-[radial-gradient(circle_at_32%_30%,#bfdbfe_0%,#60a5fa_45%,#1d4ed8_100%)] dark:bg-[radial-gradient(circle_at_32%_30%,#3b82f6_0%,#1e3a8a_45%,#0b1220_100%)]"
+        style="background-size: 200% 100%; box-shadow: 0 0 20px rgba(148,163,184,0.4), inset -5px 0 8px #e0f2fe, inset 15px 2px 25px #64748b59, inset -24px -2px 34px #e0f2fe99;"
+      ></div>
+    </div>
+
+    <div class="pointer-events-none absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.22em] text-slate-500 dark:text-neutral-400">
+      Somewhere on earth
+    </div>
+  </section>
+</Card>

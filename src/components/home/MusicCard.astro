@@ -1,0 +1,41 @@
+---
+import Card from '../Card.astro';
+import Icon from '../Icon.astro';
+import { site } from '../../data/site';
+---
+
+<Card class="h-full min-h-[150px] p-[var(--card-pad)]">
+  <section class="group flex h-full items-center gap-4">
+    <div class="relative aspect-square w-24 shrink-0 overflow-hidden rounded-[calc(var(--card-radius)-4px)] bg-gradient-to-br from-pink-200 via-rose-100 to-indigo-200 dark:from-neutral-800 dark:via-neutral-900 dark:to-black">
+      <div class="grid h-full w-full place-items-center text-slate-400 dark:text-neutral-600">
+        <Icon name="play" size={28} />
+      </div>
+      <div class="absolute inset-0 grid place-items-center opacity-0 transition-opacity group-hover:opacity-100">
+        <div class="flex items-end gap-[3px]">
+          {[10, 18, 12, 22, 15, 9, 17].map((h, i) => (
+            <span class="w-[3px] animate-pulse rounded-full bg-pink-500/80" style={`height:${h}px;animation-delay:${i * 90}ms`}></span>
+          ))}
+        </div>
+      </div>
+      <div class="absolute bottom-2 left-2 flex items-end gap-[3px] rounded-full bg-black/35 px-2 py-1.5 backdrop-blur-[2px]">
+        {[7, 11, 8, 13, 9].map((h) => (
+          <span class="w-[2px] rounded-full bg-white/80" style={`height:${h}px`}></span>
+        ))}
+      </div>
+    </div>
+
+    <div class="flex min-w-0 flex-1 flex-col justify-between gap-2">
+      <div class="min-w-0">
+        <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 dark:text-neutral-500">Now playing</p>
+        <h3 class="mt-1 truncate font-serif text-lg font-bold leading-tight text-slate-800 dark:text-neutral-100">{site.music.title}</h3>
+        <p class="mt-0.5 truncate text-xs text-slate-500 dark:text-neutral-400">{site.music.artist}</p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <div class="h-1 w-full cursor-pointer overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
+          <div class="h-full w-[38%] rounded-full bg-pink-400"></div>
+        </div>
+        <span class="font-mono text-[10px] text-slate-400">1:42</span>
+      </div>
+    </div>
+  </section>
+</Card>

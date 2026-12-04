@@ -1,0 +1,33 @@
+---
+import Card from '../Card.astro';
+import Icon from '../Icon.astro';
+import { photos } from '../../data/site';
+---
+
+<Card class="h-full min-h-[180px] overflow-hidden p-0">
+  <a href="/photos" class="group relative block h-full w-full overflow-hidden" aria-label="View photos">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.08)_0%,transparent_60%)] dark:bg-[radial-gradient(circle_at_center,rgba(96,165,250,0.12)_0%,transparent_60%)]"></div>
+
+    <div class="marquee absolute inset-0 flex items-center">
+      <div class="marquee-track py-3">
+        {[...photos, ...photos].map((photo, i) => (
+          <div class="photos-tile relative mr-3 h-16 w-24 shrink-0 overflow-hidden rounded-xl md:h-24 md:w-32">
+            <img src={photo.src} alt={i < photos.length ? photo.alt : ''} class="h-full w-full object-cover" loading="lazy" />
+            <div class="pointer-events-none absolute inset-0 bg-black/20 dark:bg-black/45"></div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="pointer-events-none absolute bottom-5 left-5 flex h-10 w-10 items-center overflow-hidden rounded-full bg-white/70 backdrop-blur transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-40 group-hover:bg-white/90 dark:bg-neutral-950/60 dark:group-hover:bg-neutral-950/80">
+      <div class="flex w-40 shrink-0 items-center gap-2 pr-3">
+        <span class="grid size-10 shrink-0 place-items-center text-slate-800 dark:text-neutral-100">
+          <Icon name="camera" size={17} />
+        </span>
+        <span class="whitespace-nowrap font-mono text-xs uppercase tracking-[0.24em] text-slate-800 opacity-0 transition-opacity delay-100 duration-300 group-hover:opacity-100 dark:text-neutral-100">
+          Design work
+        </span>
+      </div>
+    </div>
+  </a>
+</Card>

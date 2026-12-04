@@ -1,0 +1,134 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Topbar from '../components/Topbar.astro';
+import Icon from '../components/Icon.astro';
+import { site, socials } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={site.locale} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <meta name="generator" content="Astro" />
+    <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('zyyo-theme');
+          document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+        } catch (e) {}
+      })();
+    </script>
+
+    <ClientRouter />
+  </head>
+
+  <body class="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-800 antialiased dark:bg-[#111111] dark:text-neutral-100">
+    <div id="glow-layer" class="glow-layer" aria-hidden="true" data-astro-transition-persist="glow-layer"></div>
+
+    <div id="site-loader" class="site-loader" aria-hidden="true" data-astro-transition-persist="site-loader">
+      <div class="loader-word">{site.loaderName}</div>
+    </div>
+
+    <div id="nav-progress" class="nav-progress" aria-hidden="true" data-astro-transition-persist="nav-progress"></div>
+
+    <Topbar />
+
+    <main class="mx-auto w-full max-w-[60rem] flex-1 px-5 pb-16 pt-6 lg:px-6">
+      <slot />
+    </main>
+
+    <footer class="mx-auto w-full max-w-[60rem] px-5 pb-10 lg:px-6">
+      <div class="card flex flex-col items-start justify-between gap-4 rounded-2xl px-5 py-4 text-xs text-slate-500 sm:flex-row sm:items-center dark:text-neutral-400">
+        <p>© {new Date().getFullYear()} {site.author}. Built slowly with Astro &amp; Tailwind.</p>
+        <div class="flex items-center gap-1">
+          {socials.map((item) => (
+            <a
+              href={item.href}
+              class="grid size-8 place-items-center rounded-full transition-colors hover:bg-[var(--hover-fill)] hover:text-[var(--hover-text)]"
+              aria-label={item.label}
+              title={item.label}
+              target={item.href.startsWith('http') ? '_blank' : undefined}
+              rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              <Icon name={item.icon} size={15} />
+            </a>
+          ))}
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        function hideLoader() {
+          var loader = document.getElementById('site-loader');
+          if (loader) loader.classList.add('is-hidden');
+        }
+        if (document.readyState === 'complete') hideLoader();
+        else window.addEventListener('load', hideLoader, { once: true });
+        window.setTimeout(hideLoader, 2200);
+
+        document.addEventListener('astro:page-load', hideLoader);
+      })();
+    </script>
+
+    <script data-astro-rerun is:inline>
+      (function () {
+        var bar = document.getElementById('nav-progress');
+        if (!bar || window.__navProgressBound) return;
+        window.__navProgressBound = true;
+
+        var hideTimer = 0;
+        var stuckTimer = 0;
+
+        function hide() {
+          window.clearTimeout(hideTimer);
+          window.clearTimeout(stuckTimer);
+          bar.classList.add('done');
+          hideTimer = window.setTimeout(function () {
+            bar.classList.remove('show', 'done');
+          }, 320);
+        }
+
+        function show() {
+          window.clearTimeout(hideTimer);
+          window.clearTimeout(stuckTimer);
+          bar.classList.remove('done');
+          // force reflow so the scale transition restarts
+          void bar.offsetWidth;
+          bar.classList.add('show');
+          stuckTimer = window.setTimeout(hide, 12000);
+        }
+
+        document.addEventListener('click', function (e) {
+          var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+          var url;
+          try { url = new URL(a.href, location.href); } catch (err) { return; }
+          if (url.origin !== location.origin) return;
+          show();
+        });
+
+        document.addEventListener('astro:after-swap', hide);
+        document.addEventListener('astro:page-load', hide);
+      })();
+    </script>
+  </body>
+</html>

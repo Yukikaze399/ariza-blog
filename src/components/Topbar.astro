@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+import { navItems, site } from '../data/site';
+
+const pathname = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="relative z-50 mx-auto w-full max-w-[60rem] px-5 pt-5 lg:px-6">
+  <div class="card card-hover flex h-12 items-center justify-between gap-3 rounded-full px-2">
+    <!-- left: avatar + wordmark -->
+    <a href="/" class="flex min-w-0 items-center gap-2 rounded-full pr-1" aria-label={`${site.name} home`}>
+      <img src={site.avatar} alt="" class="size-7 shrink-0 rounded-full object-cover" />
+      <span class="hidden truncate font-serif text-sm font-bold tracking-tight sm:inline">{site.name}</span>
+    </a>
+
+    <!-- center: desktop nav -->
+    <nav class="hidden items-center gap-0.5 md:flex" aria-label="Main navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'grid size-8 place-items-center rounded-full transition-colors duration-200',
+            isActive(item.href)
+              ? 'bg-slate-100 text-slate-900 dark:bg-neutral-700 dark:text-neutral-50'
+              : 'text-slate-500 hover:bg-[var(--hover-fill)] dark:text-neutral-400',
+          ]}
+          title={item.label}
+        >
+          <Icon name={item.icon} size={17} />
+        </a>
+      ))}
+    </nav>
+
+    <!-- right: theme + mobile toggle -->
+    <div class="flex shrink-0 items-center gap-1">
+      <button
+        type="button"
+        class="grid size-8 place-items-center rounded-full text-slate-500 transition-colors hover:bg-[var(--hover-fill)] dark:text-neutral-400"
+        data-theme-toggle
+        aria-label="Toggle color theme"
+      >
+        <span class="dark:hidden"><Icon name="moon" size={17} /></span>
+        <span class="hidden dark:inline"><Icon name="sun" size={17} /></span>
+      </button>
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="grid size-8 place-items-center rounded-full text-slate-500 transition-colors hover:bg-[var(--hover-fill)] md:hidden dark:text-neutral-400"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <Icon name="menu" size={18} />
+      </button>
+    </div>
+  </div>
+
+  <!-- mobile menu -->
+  <div
+    id="mobile-menu"
+    class="card mt-2 hidden rounded-2xl p-2 md:hidden"
+  >
+    <nav class="grid grid-cols-2 gap-1" aria-label="Mobile navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+          class:list={[
+            'flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm transition-colors',
+            isActive(item.href)
+              ? 'bg-[var(--hover-fill)] text-[var(--hover-text)]'
+              : 'text-slate-600 hover:bg-[var(--hover-fill)] dark:text-neutral-300',
+          ]}
+        >
+          <Icon name={item.icon} size={16} />
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script data-astro-rerun is:inline>
+  (() => {
+    const toggle = document.querySelector('[data-theme-toggle]');
+    if (toggle && !toggle.dataset.bound) {
+      toggle.dataset.bound = '1';
+      toggle.addEventListener('click', () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('zyyo-theme', next); } catch (e) {}
+      });
+    }
+
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => {
+        const open = menu.classList.toggle('hidden') === false;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      menu.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  })();
+</script>

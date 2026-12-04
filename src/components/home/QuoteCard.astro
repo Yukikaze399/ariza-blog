@@ -1,0 +1,16 @@
+---
+import Card from '../Card.astro';
+import { site } from '../../data/site';
+---
+
+<Card class="h-full min-h-[180px] p-[var(--card-pad)]">
+  <section class="flex h-full flex-col justify-between gap-3">
+    <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 dark:text-neutral-500">
+      Broken thoughts
+    </div>
+    <blockquote class="quote-text mt-1 max-w-[30ch] font-serif text-lg font-semibold leading-relaxed text-slate-700 sm:text-xl dark:text-neutral-100">
+      {site.quote.text}
+    </blockquote>
+    <p class="text-right text-xs text-slate-400 dark:text-neutral-500">— {site.quote.source}</p>
+  </section>
+</Card>

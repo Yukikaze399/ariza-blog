@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Card from '../../components/Card.astro';
+import { photos } from '../../data/site';
+---
+
+<BaseLayout title="Photos — Zyyo" description="Sketches of daily life.">
+  <div class="mb-8">
+    <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-slate-400 dark:text-neutral-500">Visual diary</p>
+    <h1 class="mt-2 font-serif text-4xl font-bold tracking-tight text-slate-800 sm:text-5xl dark:text-neutral-50">Photos</h1>
+    <p class="mt-3 max-w-[52ch] text-sm leading-relaxed text-slate-500 dark:text-neutral-400">
+      What catches my eye when I am away from the screen.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+    {photos.map((photo) => (
+      <Card class="group overflow-hidden p-0">
+        <div class="aspect-[4/3] overflow-hidden">
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+        <div class="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500 dark:text-neutral-400">
+          {photo.alt}
+        </div>
+      </Card>
+    ))}
+  </div>
+</BaseLayout>

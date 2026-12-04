@@ -1,0 +1,23 @@
+---
+import Card from '../Card.astro';
+---
+
+<Card class="h-full min-h-[180px] overflow-hidden p-0">
+  <section class="flex h-full min-h-0 flex-col overflow-hidden font-mono text-xs leading-[1.55]">
+    <div class="flex shrink-0 items-center gap-2 border-b border-[var(--card-border)] px-4 py-2.5">
+      <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+      <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+      <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+      <span class="ml-2 text-[10px] uppercase tracking-[0.18em] text-slate-400 dark:text-neutral-500">~/notes</span>
+    </div>
+    <div class="min-h-0 flex-1 overflow-hidden p-4">
+      <p class="whitespace-pre-wrap break-words text-slate-600 dark:text-neutral-300">
+        <span class="text-blue-500 dark:text-blue-400">$</span> cat today.md<br />
+        - write one honest paragraph<br />
+        - ship the small thing<br />
+        - leave the rest for tomorrow<br />
+        <span class="text-blue-500 dark:text-blue-400">$</span> <span class="ml-0.5 inline-block h-3.5 w-2 animate-pulse bg-slate-500 align-[-2px] dark:bg-neutral-400"></span>
+      </p>
+    </div>
+  </section>
+</Card>

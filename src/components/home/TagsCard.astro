@@ -1,0 +1,17 @@
+---
+import Card from '../Card.astro';
+import { skills } from '../../data/site';
+---
+
+<Card class="h-full min-h-[150px] p-[var(--card-pad)]">
+  <section class="flex h-full flex-col justify-between gap-3">
+    <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 dark:text-neutral-500">
+      Toolbox
+    </div>
+    <div class="flex flex-wrap content-start gap-1.5">
+      {skills.map((skill) => (
+        <span class="pill">{skill}</span>
+      ))}
+    </div>
+  </section>
+</Card>

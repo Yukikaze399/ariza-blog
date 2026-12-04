@@ -1,0 +1,40 @@
+---
+import Card from '../Card.astro';
+---
+
+<Card class="h-full min-h-[150px] p-[var(--card-pad)]">
+  <section class="flex h-full flex-col justify-between gap-3">
+    <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 dark:text-neutral-500">
+      <span>Local time</span>
+      <span>UTC+8</span>
+    </div>
+
+    <div class="flex flex-1 items-center justify-center overflow-hidden rounded-[var(--card-radius)] bg-[var(--now-bg)]">
+      <div class="now-display flex items-center gap-1 font-mono text-3xl font-semibold tabular-nums sm:text-4xl" style="color: var(--now-digit);" aria-label="Current time">
+        <span data-clock-index="0">0</span><span data-clock-index="1">0</span>
+        <span class="opacity-40">:</span>
+        <span data-clock-index="2">0</span><span data-clock-index="3">0</span>
+        <span class="opacity-40">:</span>
+        <span data-clock-index="4">0</span><span data-clock-index="5">0</span>
+      </div>
+    </div>
+  </section>
+</Card>
+
+<script data-astro-rerun is:inline>
+  (() => {
+    const nodes = document.querySelectorAll('[data-clock-index]');
+    if (!nodes.length) return;
+    function tick() {
+      const d = new Date();
+      const s = [d.getHours(), d.getMinutes(), d.getSeconds()]
+        .map((n) => String(n).padStart(2, '0'))
+        .join('');
+      nodes.forEach((n) => {
+        n.textContent = s[Number(n.getAttribute('data-clock-index'))] ?? '0';
+      });
+    }
+    if (!window.__clockTimer) window.__clockTimer = window.setInterval(tick, 1000);
+    tick();
+  })();
+</script>

@@ -1,0 +1,23 @@
+---
+import Card from '../Card.astro';
+import { site } from '../../data/site';
+---
+
+<Card class="h-full min-h-[150px] p-[var(--card-pad)]">
+  <section class="flex h-full items-center gap-4">
+    <div class="relative aspect-[3/4] w-20 shrink-0 overflow-hidden rounded-lg bg-gradient-to-br from-amber-100 to-orange-200 shadow-md dark:from-neutral-700 dark:to-neutral-900">
+      <div class="flex h-full flex-col justify-between p-2">
+        <span class="h-px w-full bg-black/10 dark:bg-white/15"></span>
+        <span class="font-serif text-[10px] font-bold leading-tight text-slate-700 dark:text-neutral-200">THE DESIGN OF EVERYDAY THINGS</span>
+        <span class="h-px w-full bg-black/10 dark:bg-white/15"></span>
+      </div>
+    </div>
+
+    <div class="min-w-0 flex-1">
+      <p class="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400 dark:text-neutral-500">在读 · Reading</p>
+      <h3 class="mt-1 truncate font-serif text-lg font-bold text-slate-800 dark:text-neutral-100">{site.reading.title}</h3>
+      <p class="mt-0.5 text-xs text-slate-500 dark:text-neutral-400">{site.reading.author}</p>
+      <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-400 dark:text-neutral-500">{site.reading.note}</p>
+    </div>
+  </section>
+</Card>

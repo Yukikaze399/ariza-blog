@@ -1,0 +1,17 @@
+---
+interface Props {
+  class?: string;
+  hover?: boolean;
+  as?: 'div' | 'section' | 'article' | 'aside';
+}
+
+const {
+  class: className = '',
+  hover = true,
+  as: Tag = 'div',
+} = Astro.props;
+---
+
+<Tag class:list={['card', hover && 'card-hover', className]}>
+  <slot />
+</Tag>

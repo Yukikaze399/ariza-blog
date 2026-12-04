@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formatDate = (d: Date) =>
+  new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const sorted = posts.sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+const index = sorted.findIndex((p) => p.id === post.id);
+const prev = index > 0 ? sorted[index - 1] : undefined;
+const next = index < sorted.length - 1 ? sorted[index + 1] : undefined;
+---
+
+<BaseLayout title={`${post.data.title} — Zyyo`} description={post.data.description}>
+  <article class="mx-auto max-w-[46rem]">
+    <a href="/blog" class="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-400 transition-colors hover:text-[var(--hover-text)] dark:text-neutral-500">
+      <Icon name="arrow-right" size={13} class="rotate-180" /> All posts
+    </a>
+
+    <header class="mt-6 border-b border-[var(--card-border)] pb-8">
+      <h1 class="font-serif text-4xl font-bold leading-[1.15] tracking-tight text-slate-800 sm:text-5xl dark:text-neutral-50">
+        {post.data.title}
+      </h1>
+      <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-slate-500 dark:text-neutral-400">
+        {post.data.description}
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <time class="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-400 dark:text-neutral-500" datetime={post.data.pubDate.toISOString()}>
+          {formatDate(post.data.pubDate)}
+        </time>
+        <span class="h-3 w-px bg-[var(--card-border)]"></span>
+        <div class="flex flex-wrap gap-1.5">
+          {post.data.tags.map((tag) => <span class="pill">{tag}</span>)}
+        </div>
+      </div>
+    </header>
+
+    <div class="article mt-10">
+      <Content />
+    </div>
+
+    <nav class="mt-14 grid gap-3 border-t border-[var(--card-border)] pt-6 sm:grid-cols-2">
+      {prev ? (
+        <a href={`/blog/${prev.id}/`} class="card card-hover rounded-2xl p-4">
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400 dark:text-neutral-500">Previous</span>
+          <span class="mt-1 block font-serif text-base font-semibold text-slate-700 dark:text-neutral-200">{prev.data.title}</span>
+        </a>
+      ) : <span></span>}
+      {next && (
+        <a href={`/blog/${next.id}/`} class="card card-hover rounded-2xl p-4 sm:text-right">
+          <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400 dark:text-neutral-500">Next</span>
+          <span class="mt-1 block font-serif text-base font-semibold text-slate-700 dark:text-neutral-200">{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  </article>
+</BaseLayout>

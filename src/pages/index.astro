@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroCard from '../components/home/HeroCard.astro';
+import ClockCard from '../components/home/ClockCard.astro';
+import TagsCard from '../components/home/TagsCard.astro';
+import PhotosCard from '../components/home/PhotosCard.astro';
+import QuoteCard from '../components/home/QuoteCard.astro';
+import LinkCard from '../components/home/LinkCard.astro';
+import TerminalCard from '../components/home/TerminalCard.astro';
+import EarthCard from '../components/home/EarthCard.astro';
+import MusicCard from '../components/home/MusicCard.astro';
+import ReadingCard from '../components/home/ReadingCard.astro';
+---
+
+<BaseLayout>
+  <div class="relative">
+    <div class="home-desktop grid grid-cols-1 gap-4 lg:grid-cols-12 lg:auto-rows-[minmax(150px,auto)]">
+      <div class="lg:col-span-7 lg:row-span-3"><HeroCard /></div>
+      <div class="lg:col-span-5 lg:row-span-1"><ClockCard /></div>
+      <div class="lg:col-span-5 lg:row-span-2"><PhotosCard /></div>
+
+      <div class="lg:col-span-5 lg:row-span-1"><TagsCard /></div>
+      <div class="lg:col-span-4 lg:row-span-2"><EarthCard /></div>
+      <div class="lg:col-span-4 lg:row-span-2"><TerminalCard /></div>
+      <div class="lg:col-span-4 lg:row-span-1"><LinkCard href="/blog" title="Blog" label="Writing" icon="book" ping /></div>
+
+      <div class="lg:col-span-4 lg:row-span-1"><LinkCard href="/notes" title="Notes" label="Small thoughts" icon="pen" /></div>
+      <div class="lg:col-span-4 lg:row-span-2"><QuoteCard /></div>
+      <div class="lg:col-span-4 lg:row-span-2"><MusicCard /></div>
+
+      <div class="lg:col-span-6 lg:row-span-1"><ReadingCard /></div>
+      <div class="lg:col-span-6 lg:row-span-1"><LinkCard href="/links" title="Links" label="Around the web" icon="link" /></div>
+    </div>
+  </div>
+</BaseLayout>

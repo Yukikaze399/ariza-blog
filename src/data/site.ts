@@ -5,7 +5,7 @@ export const site = {
   description:
     "A personal site about code, design, and the little things in life. A place to write slowly.",
   author: 'Zyyo',
-  url: 'https://zyyo-blog.vercel.app',
+  url: 'https://ariza-blog.vercel.app',
   locale: 'en',
   avatar: '/avatar.svg',
   hero: {

@@ -1,4 +1,4 @@
-# zyyo-blog
+# ariza-blog
 
 一个基于 Astro 7 + Tailwind CSS 4 的个人博客，设计风格参考 [zyyo.net](https://zyyo.net/)。
 
@@ -20,7 +20,7 @@ pnpm build   # 输出到 dist/
 
 ## 部署
 
-- 源码托管在 GitHub：`Yukikaze399/zyyo-blog`
+- 源码托管在 GitHub：`Yukikaze399/ariza-blog`
 - Vercel 导入该仓库后自动部署，配置如下：
   - Framework Preset：Astro
   - Build Command：`pnpm build`

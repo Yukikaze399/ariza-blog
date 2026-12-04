@@ -21,6 +21,7 @@ pnpm build   # 输出到 dist/
 ## 部署
 
 - 源码托管在 GitHub：`Yukikaze399/ariza-blog`
+- 生产域名：`https://ariza.top`（阿里云注册，A 记录 `@ → 216.198.79.1` 指向 Vercel）
 - Vercel 导入该仓库后自动部署，配置如下：
   - Framework Preset：Astro
   - Build Command：`pnpm build`
